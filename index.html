@@ -490,14 +490,15 @@
   /* ===================================================================== */
 
   (function(){
-    // sorteia o número uma vez por visita (mesmo atendente durante a sessão)
-    var idx = Math.random() < 0.5 ? 0 : 1;
-    var WA_URL = "https://wa.me/" + WA_NUMEROS[idx] + "?text=" + encodeURIComponent(WA_MENSAGEM);
-
+    // RODÍZIO POR CLIQUE: cada clique sorteia 50/50 de forma independente.
+    // No volume da campanha, cada número recebe ~metade dos cliques.
     document.querySelectorAll(".js-wa").forEach(function(el){
-      el.setAttribute("href", WA_URL);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener");
+      el.addEventListener("click", function(){
+        var idx = Math.random() < 0.5 ? 0 : 1;
+        this.setAttribute("href", "https://wa.me/" + WA_NUMEROS[idx] + "?text=" + encodeURIComponent(WA_MENSAGEM));
+      });
     });
     document.querySelectorAll(".js-site").forEach(function(el){
       el.setAttribute("href", SITE_URL);
